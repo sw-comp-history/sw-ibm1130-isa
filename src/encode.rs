@@ -15,8 +15,9 @@ pub fn encode(insn: &Instruction, out: &mut [u8]) -> Result<usize, EncodeError> 
             op,
             tag,
             indirect,
+            mask,
             address,
-        } => encode_long(*op, *tag, *indirect, *address, out),
+        } => encode_long(*op, *tag, *indirect, *mask, *address, out),
     }
 }
 
@@ -36,6 +37,7 @@ fn encode_long(
     op: Opcode,
     tag: u8,
     indirect: bool,
+    mask: u8,
     address: u16,
     out: &mut [u8],
 ) -> Result<usize, EncodeError> {
@@ -47,6 +49,7 @@ fn encode_long(
     word |= (1u32) << 26;
     word |= ((tag as u32) & 0x3) << 24;
     word |= ((indirect as u32) & 0x1) << 23;
+    word |= ((mask as u32) & 0x7F) << 16;
     word |= ((address as u32) & 0xFFFF);
     out[..4].copy_from_slice(&word.to_be_bytes());
     Ok(4)

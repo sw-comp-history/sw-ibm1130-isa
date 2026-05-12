@@ -54,6 +54,12 @@ pub enum Instruction {
         op: Opcode,
         tag: u8,
         indirect: bool,
+        /// 7-bit condition mask. Meaningful only for BSC and BSI
+        /// (long form); must be 0 for all other opcodes (the asm
+        /// and codegen enforce this). Bit assignments per Moore's
+        /// 1968 FORTH listing: 0x04=Even, 0x08=Positive,
+        /// 0x10=Negative, 0x20=Zero, 0x40=Carry.
+        mask: u8,
         address: u16,
     },
 }
@@ -93,11 +99,12 @@ impl sw_isa_core::Architecture for Ibm1130 {
                 op,
                 tag,
                 indirect,
+                mask,
                 address,
             } => write!(
                 w,
-                "<Long op={:?} tag={:?} indirect={:?} address={:?}>",
-                op, tag, indirect, address
+                "<Long op={:?} tag={:?} indirect={:?} mask={:?} address={:?}>",
+                op, tag, indirect, mask, address
             ),
         }
     }

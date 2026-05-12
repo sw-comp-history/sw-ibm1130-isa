@@ -42,12 +42,14 @@ fn decode_long(bytes: &[u8]) -> Result<(Instruction, usize), DecodeError> {
     let op = Opcode::try_from_value(op_value).ok_or(DecodeError::Invalid)?;
     let tag = ((word >> 24) & 0x3) as u8;
     let indirect = ((word >> 23) & 0x1) != 0;
+    let mask = ((word >> 16) & 0x7F) as u8;
     let address = (word & 0xFFFF) as u16;
     Ok((
         Instruction::Long {
             op,
             tag,
             indirect,
+            mask,
             address,
         },
         4,

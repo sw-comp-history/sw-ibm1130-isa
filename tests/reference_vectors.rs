@@ -67,6 +67,7 @@ const REFERENCE_VECTORS: &[(&str, &[u8], Instruction)] = &[
             op: Opcode::Load,
             tag: 0,
             indirect: false,
+            mask: 0,
             address: 0x1234,
         },
     ),
@@ -157,6 +158,7 @@ fn exhaustive_long_form_roundtrip_sampled() {
                         op,
                         tag,
                         indirect,
+                        mask: 0,
                         address,
                     };
                     let mut buf = [0u8; 4];

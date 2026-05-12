@@ -26,6 +26,7 @@ fn roundtrip_long() {
         op: Opcode::Load,
         tag: 0,
         indirect: false,
+        mask: 0,
         address: 0,
     };
     let mut buf = [0u8; 4];
